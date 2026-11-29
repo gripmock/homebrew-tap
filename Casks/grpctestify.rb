@@ -3,7 +3,7 @@ cask "grpctestify" do
   name "grpctestify"
   desc "gRPC testing utility written in Rust"
   homepage "https://github.com/gripmock/grpctestify-rust"
-  version "1.11.1"
+  version "1.11.2"
 
   livecheck do
     skip "Auto-generated on release."
@@ -15,13 +15,13 @@ cask "grpctestify" do
     on_intel do
       url "https://github.com/gripmock/grpctestify-rust/releases/download/v#{version}/grpctestify-macos-amd64.tar.gz",
         verified: "github.com/gripmock/grpctestify-rust"
-      sha256 "d1963515ef34fa2f946a34d3eea92a65b3e6e1ce64c128282e1c5dce07ed9fd0"
+      sha256 "6688d44cad2a50815496796dbe079893473607acee2265dbc58db7f230c44531"
     end
 
     on_arm do
       url "https://github.com/gripmock/grpctestify-rust/releases/download/v#{version}/grpctestify-macos-arm64.tar.gz",
         verified: "github.com/gripmock/grpctestify-rust"
-      sha256 "49242cfa4e9ed92dcd80a0169ece7d87a7df6097fc61b11339c9f7b499a35d69"
+      sha256 "58d152e9651f77fbd1cd0645b6129c0411ae5f2228d7aca773898a1d24996b37"
     end
   end
 
@@ -29,19 +29,19 @@ cask "grpctestify" do
     on_intel do
       url "https://github.com/gripmock/grpctestify-rust/releases/download/v#{version}/grpctestify-linux-amd64.tar.gz",
         verified: "github.com/gripmock/grpctestify-rust"
-      sha256 "fe708951b12801ee838b7090fce35ac8308d4e0cf0283af43f8aad998625939c"
+      sha256 "5a5e4d47ebe828e5201643aa876f2d5358f8b5ea5b6e276f57e8afb142a39fe9"
     end
 
     on_arm do
       url "https://github.com/gripmock/grpctestify-rust/releases/download/v#{version}/grpctestify-linux-arm64.tar.gz",
         verified: "github.com/gripmock/grpctestify-rust"
-      sha256 "14bde99a57d5b109d30304527256266cb09b253cb3c68ff7c776afad8dff9e08"
+      sha256 "db2a960bcd8b3353746a6e5b574739e6b4ed056e7f4438e365cfbccda395445a"
     end
   end
 
-  postflight do
-    if OS.mac?
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/grpctestify"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/grpctestify"]
     end
   end
 
