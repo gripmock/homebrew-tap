@@ -5,13 +5,13 @@
 class Grpctestify < Formula
   desc "gRPC testing utility written in Rust"
   homepage "https://github.com/gripmock/grpctestify-rust"
-  version "1.11.0"
+  version "1.11.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.0/grpctestify-macos-amd64.tar.gz"
-      sha256 "f6c9502cfd2e0fc3e97ed72dfb4eff4a1a407a9d00fd22e44c0603a7160b8f24"
+      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.1/grpctestify-macos-amd64.tar.gz"
+      sha256 "d1963515ef34fa2f946a34d3eea92a65b3e6e1ce64c128282e1c5dce07ed9fd0"
 
       def install
         bin.install "grpctestify"
@@ -19,8 +19,8 @@ class Grpctestify < Formula
     end
 
     if Hardware::CPU.arm?
-      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.0/grpctestify-macos-arm64.tar.gz"
-      sha256 "8a597d70b54e587d0d6ae1bcbcf2874ba64565dfd94a4da567d86fb4506f224f"
+      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.1/grpctestify-macos-arm64.tar.gz"
+      sha256 "49242cfa4e9ed92dcd80a0169ece7d87a7df6097fc61b11339c9f7b499a35d69"
 
       def install
         bin.install "grpctestify"
@@ -30,8 +30,8 @@ class Grpctestify < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.0/grpctestify-linux-amd64.tar.gz"
-      sha256 "1fa1abecf8acb5ba702e4873bdc32b9ce9ce0e711be15238746bf510932c8761"
+      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.1/grpctestify-linux-amd64.tar.gz"
+      sha256 "fe708951b12801ee838b7090fce35ac8308d4e0cf0283af43f8aad998625939c"
 
       def install
         bin.install "grpctestify"
@@ -39,8 +39,8 @@ class Grpctestify < Formula
     end
 
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.0/grpctestify-linux-arm64.tar.gz"
-      sha256 "def9e57bc4e3b262843595cad7df1a157c7457132d36df7d1ee2af2334e2af1c"
+      url "https://github.com/gripmock/grpctestify-rust/releases/download/v1.11.1/grpctestify-linux-arm64.tar.gz"
+      sha256 "14bde99a57d5b109d30304527256266cb09b253cb3c68ff7c776afad8dff9e08"
 
       def install
         bin.install "grpctestify"
